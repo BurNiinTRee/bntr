@@ -18,7 +18,7 @@
     ./vaultwarden.nix
   ];
 
-  services.journald.extraConfig = "SystemMaxUse=50M";
+  services.journald.settings.Journal.SystemMaxUse = "50M";
 
   sops.defaultSopsFile = ../../secrets/muehml.eu.yaml;
   sops.age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];

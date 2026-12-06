@@ -16,6 +16,8 @@
     stateVersion = 3;
   };
 
+  services.unbound.enable = true;
+
   sops.secrets.emailHashedPassword = { };
 
   security.acme.certs.${config.mailserver.fqdn} = { };
