@@ -17,7 +17,6 @@ in
       default_phone_region = "SE";
     };
     config = {
-      adminpassFile = config.sops.secrets.nx-initial-admin-pass.path;
       dbtype = "pgsql";
       dbuser = "nextcloud";
       dbhost = "/run/postgresql";
@@ -25,10 +24,6 @@ in
     };
     enableImagemagick = true;
     configureRedis = true;
-  };
-
-  sops.secrets.nx-initial-admin-pass = {
-    owner = "nextcloud";
   };
 
   services.postgresql = {
