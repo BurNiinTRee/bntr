@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  lib,
   ...
 }:
 let
@@ -13,7 +14,7 @@ in
     settings = {
       listen = "[::]:43234";
       allowed-hosts = [ "${subdomain}.${config.networking.fqdn}" ];
-      database.url = "postgresql:///?host=/run/postgresql";
+      database.url = "postgresql:///?host=/run/postgresql&user=atticd";
       chunking = {
         nar-size-threshold = 64 * 1024; # 64KiB
         min-size = 16 * 1024; # 16 KiB
