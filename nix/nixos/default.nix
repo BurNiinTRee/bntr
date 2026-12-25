@@ -42,7 +42,10 @@ in
           comin.nixosModules.comin
           nix-minecraft.nixosModules.minecraft-servers
           {
-            nixpkgs.overlays = [ nix-minecraft.overlay ];
+            nixpkgs.overlays = [
+              nix-minecraft.overlay
+              comin.overlays.default
+            ];
             # home-manager.users.user = {
             #   imports = [
             #     ../home/user
@@ -65,6 +68,9 @@ in
         comin.nixosModules.comin
         impermanence.nixosModules.impermanence
         simple-nixos-mailserver.nixosModules.mailserver
+        {
+          nixpkgs.overlays = [ comin.overlays.default ];
+        }
       ];
     };
   };
