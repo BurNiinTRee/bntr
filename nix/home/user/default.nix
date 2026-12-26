@@ -47,7 +47,19 @@ in
     programs.htop.enable = true;
     programs.nix-index.enable = true;
     programs.nix-index-database.comma.enable = true;
-    programs.devenv.enable = true;
+    programs.devenv = {
+      enable = true;
+      package = (
+        pkgs.devenv.override {
+          # https://github.com/NixOS/nixpkgs/issues/606560
+          nixVersions = pkgs.nixVersions // {
+            nixComponents_git = pkgs.nixVersions.nixComponents_git.overrideScope (
+              finalScope: prevScope: { libgit2 = pkgs.libgit2; }
+            );
+          };
+        }
+      );
+    };
     home.packages =
       with pkgs;
       [
