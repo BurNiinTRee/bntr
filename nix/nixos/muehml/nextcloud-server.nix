@@ -9,7 +9,7 @@ in
 {
   services.nextcloud = {
     enable = true;
-    package = pkgs.nextcloud33;
+    package = pkgs.nextcloud34;
     autoUpdateApps.enable = true;
     hostName = domain;
     https = true;
